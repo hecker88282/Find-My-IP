@@ -3,117 +3,167 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
   <title>FIND MY IP.</title>
 
-  <meta name="description"
-    content="A modern public IP lookup experience. by @.vexcote on discord">
-
-  <meta name="theme-color" content="#242424">
-
-  <!-- Browser favicon -->
-  <link rel="icon" type="image/jpeg"
-    href="https://find-my-public-ip.vercel.app/favicon.jpg">
-
-  <!-- Discord Embed -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="FIND MY IP.">
-  <meta property="og:title" content="FIND MY IP.">
-  <meta property="og:description"
-    content="A modern IP lookup experience. by @Vexcote on Discord.">
-  <meta property="og:url"
-    content="https://find-my-public-ip.vercel.app/">
-  <meta property="og:image"
-    content="https://find-my-public-ip.vercel.app/preview.png">
-  <meta property="og:image:width" content="1648">
-  <meta property="og:image:height" content="928">
-  <meta property="og:image:alt" content="FIND MY IP. by Vexcote">
-
-  <!-- Other social previews -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FIND MY IP.">
-  <meta name="twitter:description"
-    content="by @Vexcote on Discord">
-  <meta name="twitter:image"
-    content="https://find-my-public-ip.vercel.app/preview.png">
-
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg">
   <link rel="stylesheet" href="style.css">
+
+  <meta name="description" content="A modern IP and network diagnostics dashboard.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FIND MY IP.">
+  <meta property="og:description" content="A modern IP lookup experience. by @Vexcote on Discord.">
+  <meta property="og:url" content="https://find-my-public-ip.vercel.app/">
+  <meta property="og:image" content="https://find-my-public-ip.vercel.app/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-
 <body>
-  <div id="snow"></div>
 
-  <div class="lights" id="lights">
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
-  </div>
+  <div class="snow-layer" id="snowLayer"></div>
+  <div class="lights" id="lights"></div>
 
   <header class="browser">
-    <div class="browser-dots">
-      <i></i><i></i><i></i>
+    <div class="browser-left">
+      <div class="traffic-lights">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="tab">
+        <img src="/favicon.jpg" alt="">
+        <span>FIND MY IP.</span>
+      </div>
     </div>
 
-    <div class="browser-tab">
-      <img src="favicon.jpg" alt="">
-      FIND MY IP.
-    </div>
-
-    <button id="menuBtn" class="menu-button"
-      aria-label="Open settings">
+    <button class="menu-button" id="menuButton" aria-label="Open settings">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <aside id="settings" class="settings hidden">
-    <h3>Settings</h3>
-    <label><input type="checkbox" id="snowToggle" checked> Snowfall</label>
-    <label><input type="checkbox" id="lightsToggle" checked> Christmas lights</label>
-    <label><input type="checkbox" id="motionToggle"> Reduce motion</label>
+  <aside class="settings" id="settings">
+    <div class="settings-heading">
+      <strong>SETTINGS</strong>
+      <button id="closeSettings" aria-label="Close settings">×</button>
+    </div>
+    <label><span>Snowfall</span><input type="checkbox" id="snowToggle" checked></label>
+    <label><span>Christmas lights</span><input type="checkbox" id="lightsToggle" checked></label>
+    <label><span>Reduced motion</span><input type="checkbox" id="motionToggle"></label>
+    <p class="settings-note">Settings are stored only in this browser.</p>
   </aside>
 
-  <main class="main">
-    <h1>FIND MY IP.</h1>
-    <p class="credit">by @Vexcote on discord</p>
-
-    <section class="panel">
-      <div id="welcome">
-        <p class="privacy">
-          Your public IP will only be looked up when you choose.
-        </p>
-
-        <button id="locateBtn" class="primary">
-          Locate my IP Address
-        </button>
-      </div>
-
-      <div id="result" class="hidden">
-        <p class="eyebrow">YOUR PUBLIC IP ADDRESS</p>
-        <h2 id="ip">—</h2>
-        <button id="copyBtn" class="secondary">Copy IP</button>
-        <div id="details" class="details"></div>
-      </div>
-
-      <p id="status" role="status"></p>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="status-dot"></span> NETWORK DIAGNOSTICS</div>
+      <h1>FIND MY IP<span>.</span></h1>
+      <p class="subtitle">Your network. Your information. <span>By @Vexcote on Discord.</span></p>
     </section>
 
-    <section class="manual">
-      <p>Or search for a public IP address</p>
-      <div class="search">
-        <input id="manualIp" placeholder="Enter an IP address">
-        <button id="searchBtn">Search</button>
+    <nav class="navigation" aria-label="Tools">
+      <button class="nav-item active" data-page="ip">IP Lookup</button>
+      <button class="nav-item" data-page="dns">DNS Checker</button>
+      <button class="nav-item" data-page="security">Security</button>
+      <button class="nav-item" data-page="domain">Domain</button>
+    </nav>
+
+    <section class="page active" id="page-ip">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">YOUR CONNECTION</span>
+            <h2>Public IP lookup</h2>
+          </div>
+          <span class="live-label">LIVE TOOL</span>
+        </div>
+        <p class="muted">Press the button to request the public IP address visible to the lookup provider.</p>
+        <button class="primary-button" id="myIpButton">Locate my IP Address <span>↗</span></button>
+        <div class="divider"></div>
+        <div class="field-row">
+          <input id="ipInput" placeholder="Or enter an IP address..." autocomplete="off">
+          <button class="secondary-button" id="lookupIpButton">Lookup</button>
+        </div>
+        <div id="ipResults" class="results empty-state">Your results will appear here.</div>
       </div>
     </section>
 
-    <p class="disclaimer">
-      Location estimates are based on IP information and may not
-      reflect an exact physical location.
-    </p>
+    <section class="page" id="page-dns">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">DOMAIN RECORDS</span>
+            <h2>DNS checker</h2>
+          </div>
+          <span class="live-label">DNS OVER HTTPS</span>
+        </div>
+        <p class="muted">Check common DNS records for a domain name.</p>
+        <div class="field-row">
+          <input id="dnsInput" placeholder="example.com" autocomplete="off">
+          <button class="secondary-button" id="dnsButton">Check DNS</button>
+        </div>
+        <div class="record-types">
+          <span>A</span><span>AAAA</span><span>MX</span><span>TXT</span><span>NS</span><span>CNAME</span>
+        </div>
+        <div id="dnsResults" class="results empty-state">DNS records will appear here.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">REVERSE LOOKUP</span>
+            <h2>Reverse DNS</h2>
+          </div>
+        </div>
+        <p class="muted">Find the hostname associated with an IP address, if one is published.</p>
+        <div class="field-row">
+          <input id="reverseInput" placeholder="Enter an IP address" autocomplete="off">
+          <button class="secondary-button" id="reverseButton">Resolve</button>
+        </div>
+        <div id="reverseResults" class="results empty-state">Reverse DNS results will appear here.</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-security">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">NETWORK SECURITY</span>
+            <h2>IP security check</h2>
+          </div>
+          <span class="live-label">ESTIMATED</span>
+        </div>
+        <p class="muted">Check public reputation indicators for an IP. Results depend on the lookup provider's data.</p>
+        <div class="field-row">
+          <input id="securityInput" placeholder="Enter an IP address" autocomplete="off">
+          <button class="secondary-button" id="securityButton">Scan IP</button>
+        </div>
+        <div id="securityResults" class="results empty-state">Security results will appear here.</div>
+        <p class="fine-print">VPN, proxy, Tor and hosting classifications are estimates. They are not guaranteed to be accurate.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-domain">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">DOMAIN TOOLS</span>
+            <h2>Domain lookup</h2>
+          </div>
+          <span class="live-label">DNS RESOLUTION</span>
+        </div>
+        <p class="muted">Resolve a domain to its public IP addresses.</p>
+        <div class="field-row">
+          <input id="domainInput" placeholder="example.com" autocomplete="off">
+          <button class="secondary-button" id="domainButton">Resolve</button>
+        </div>
+        <div id="domainResults" class="results empty-state">Domain results will appear here.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>FIND MY IP.</span>
+      <span>Independent network tools · Not a security guarantee</span>
+    </footer>
   </main>
 
-  <footer>FIND MY IP. · VEXCOTE</footer>
-
+  <div class="toast" id="toast"></div>
   <script src="app.js"></script>
 </body>
 </html>
