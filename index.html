@@ -3,20 +3,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101114">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
   <title>FIND MY IP.</title>
 
-  <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+  <link rel="icon" href="/favicon.jpg">
   <link rel="stylesheet" href="style.css">
 
-  <meta name="description" content="A modern IP and network diagnostics dashboard.">
+  <meta name="description" content="Find your public IP address and explore network information.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FIND MY IP.">
   <meta property="og:description" content="A modern IP lookup experience. by @Vexcote on Discord.">
   <meta property="og:url" content="https://find-my-public-ip.vercel.app/">
   <meta property="og:image" content="https://find-my-public-ip.vercel.app/preview.png">
   <meta name="twitter:card" content="summary_large_image">
+
 </head>
 <body>
 
@@ -28,13 +29,14 @@
       <div class="traffic-lights">
         <span></span><span></span><span></span>
       </div>
+
       <div class="tab">
         <img src="/favicon.jpg" alt="">
         <span>FIND MY IP.</span>
       </div>
     </div>
 
-    <button class="menu-button" id="menuButton" aria-label="Open settings">
+    <button class="menu-button" id="menuButton" aria-label="Settings">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -42,22 +44,23 @@
   <aside class="settings" id="settings">
     <div class="settings-heading">
       <strong>SETTINGS</strong>
-      <button id="closeSettings" aria-label="Close settings">×</button>
+      <button id="closeSettings">×</button>
     </div>
-    <label><span>Snowfall</span><input type="checkbox" id="snowToggle" checked></label>
-    <label><span>Christmas lights</span><input type="checkbox" id="lightsToggle" checked></label>
-    <label><span>Reduced motion</span><input type="checkbox" id="motionToggle"></label>
-    <p class="settings-note">Settings are stored only in this browser.</p>
+
+    <label>Snowfall <input type="checkbox" id="snowToggle" checked></label>
+    <label>Christmas lights <input type="checkbox" id="lightsToggle" checked></label>
+    <label>Reduced motion <input type="checkbox" id="motionToggle"></label>
   </aside>
 
   <main class="container">
+
     <section class="hero">
-      <div class="eyebrow"><span class="status-dot"></span> NETWORK DIAGNOSTICS</div>
+      <div class="eyebrow">NETWORK INFORMATION</div>
       <h1>FIND MY IP<span>.</span></h1>
-      <p class="subtitle">Your network. Your information. <span>By @Vexcote on Discord.</span></p>
+      <p class="subtitle">by @Vexcote on Discord</p>
     </section>
 
-    <nav class="navigation" aria-label="Tools">
+    <nav class="navigation">
       <button class="nav-item active" data-page="ip">IP Lookup</button>
       <button class="nav-item" data-page="dns">DNS Checker</button>
       <button class="nav-item" data-page="security">Security</button>
@@ -71,96 +74,89 @@
             <span class="panel-kicker">YOUR CONNECTION</span>
             <h2>Public IP lookup</h2>
           </div>
-          <span class="live-label">LIVE TOOL</span>
         </div>
-        <p class="muted">Press the button to request the public IP address visible to the lookup provider.</p>
-        <button class="primary-button" id="myIpButton">Locate my IP Address <span>↗</span></button>
+
+        <p class="muted">Find the public IP address visible to the lookup provider.</p>
+
+        <button class="primary-button" id="myIpButton">
+          Locate my IP Address <span>↗</span>
+        </button>
+
         <div class="divider"></div>
+
         <div class="field-row">
-          <input id="ipInput" placeholder="Or enter an IP address..." autocomplete="off">
+          <input id="ipInput" placeholder="Enter an IP address">
           <button class="secondary-button" id="lookupIpButton">Lookup</button>
         </div>
-        <div id="ipResults" class="results empty-state">Your results will appear here.</div>
+
+        <div id="ipResults" class="results empty-state">Results will appear here.</div>
       </div>
     </section>
 
     <section class="page" id="page-dns">
       <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <span class="panel-kicker">DOMAIN RECORDS</span>
-            <h2>DNS checker</h2>
-          </div>
-          <span class="live-label">DNS OVER HTTPS</span>
-        </div>
-        <p class="muted">Check common DNS records for a domain name.</p>
+        <span class="panel-kicker">DOMAIN RECORDS</span>
+        <h2>DNS checker</h2>
+        <p class="muted">Look up A, AAAA, MX, TXT, NS and CNAME records.</p>
+
         <div class="field-row">
-          <input id="dnsInput" placeholder="example.com" autocomplete="off">
-          <button class="secondary-button" id="dnsButton">Check DNS</button>
+          <input id="dnsInput" placeholder="example.com">
+          <button class="secondary-button" id="dnsButton">Check</button>
         </div>
-        <div class="record-types">
-          <span>A</span><span>AAAA</span><span>MX</span><span>TXT</span><span>NS</span><span>CNAME</span>
-        </div>
+
         <div id="dnsResults" class="results empty-state">DNS records will appear here.</div>
       </div>
 
       <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <span class="panel-kicker">REVERSE LOOKUP</span>
-            <h2>Reverse DNS</h2>
-          </div>
-        </div>
-        <p class="muted">Find the hostname associated with an IP address, if one is published.</p>
+        <span class="panel-kicker">REVERSE LOOKUP</span>
+        <h2>Reverse DNS</h2>
+        <p class="muted">Find a hostname associated with an IP address.</p>
+
         <div class="field-row">
-          <input id="reverseInput" placeholder="Enter an IP address" autocomplete="off">
+          <input id="reverseInput" placeholder="Enter an IP address">
           <button class="secondary-button" id="reverseButton">Resolve</button>
         </div>
-        <div id="reverseResults" class="results empty-state">Reverse DNS results will appear here.</div>
+
+        <div id="reverseResults" class="results empty-state">Results will appear here.</div>
       </div>
     </section>
 
     <section class="page" id="page-security">
       <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <span class="panel-kicker">NETWORK SECURITY</span>
-            <h2>IP security check</h2>
-          </div>
-          <span class="live-label">ESTIMATED</span>
-        </div>
-        <p class="muted">Check public reputation indicators for an IP. Results depend on the lookup provider's data.</p>
+        <span class="panel-kicker">NETWORK SECURITY</span>
+        <h2>IP security check</h2>
+        <p class="muted">Check public VPN, proxy, Tor and hosting indicators.</p>
+
         <div class="field-row">
-          <input id="securityInput" placeholder="Enter an IP address" autocomplete="off">
-          <button class="secondary-button" id="securityButton">Scan IP</button>
+          <input id="securityInput" placeholder="Enter an IP address">
+          <button class="secondary-button" id="securityButton">Check</button>
         </div>
-        <div id="securityResults" class="results empty-state">Security results will appear here.</div>
-        <p class="fine-print">VPN, proxy, Tor and hosting classifications are estimates. They are not guaranteed to be accurate.</p>
+
+        <div id="securityResults" class="results empty-state">Results will appear here.</div>
+        <p class="fine-print">Security classifications are estimates and may not always be accurate.</p>
       </div>
     </section>
 
     <section class="page" id="page-domain">
       <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <span class="panel-kicker">DOMAIN TOOLS</span>
-            <h2>Domain lookup</h2>
-          </div>
-          <span class="live-label">DNS RESOLUTION</span>
-        </div>
-        <p class="muted">Resolve a domain to its public IP addresses.</p>
+        <span class="panel-kicker">DOMAIN TOOLS</span>
+        <h2>Domain lookup</h2>
+        <p class="muted">Resolve a domain into its public IP addresses.</p>
+
         <div class="field-row">
-          <input id="domainInput" placeholder="example.com" autocomplete="off">
+          <input id="domainInput" placeholder="example.com">
           <button class="secondary-button" id="domainButton">Resolve</button>
         </div>
-        <div id="domainResults" class="results empty-state">Domain results will appear here.</div>
+
+        <div id="domainResults" class="results empty-state">Results will appear here.</div>
       </div>
     </section>
 
     <footer>
       <span>FIND MY IP.</span>
-      <span>Independent network tools · Not a security guarantee</span>
+      <span>by @.vexcote on Discord</span>
     </footer>
+
   </main>
 
   <div class="toast" id="toast"></div>
