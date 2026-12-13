@@ -6,11 +6,12 @@ const searchBtn = $("searchBtn");
 const copyBtn = $("copyBtn");
 const status = $("status");
 
+// Settings menu
 $("menuBtn").addEventListener("click", () => {
   $("settings").classList.toggle("hidden");
 });
 
-// Settings
+// Settings toggles
 $("snowToggle").addEventListener("change", event => {
   $("snow").style.display = event.target.checked ? "block" : "none";
 });
@@ -23,7 +24,7 @@ $("motionToggle").addEventListener("change", event => {
   document.body.classList.toggle("reduce-motion", event.target.checked);
 });
 
-// Snowflakes
+// Snowfall
 for (let i = 0; i < 45; i++) {
   const flake = document.createElement("span");
   flake.className = "flake";
@@ -35,8 +36,33 @@ for (let i = 0; i < 45; i++) {
   $("snow").appendChild(flake);
 }
 
-// Display lookup results safely
-function showResults(data) {
+// Check whether the displayed IP is associated with a VPN/proxy
+async function checkVPN(ip) {
+  try {
+    const url =
+      `https://proxycheck.io/v2/${encodeURIComponent(ip)}?vpn=1&asn=1`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error("Detection unavailable");
+
+    const data = await response.json();
+    const info = data[ip];
+
+    if (!info) return "Unable to determine";
+
+    if (info.type === "VPN") return "VPN detected";
+    if (info.proxy === "yes") return "Proxy detected";
+    if (info.proxy === "no") return "No VPN / proxy detected";
+
+    return "Unable to determine";
+  } catch {
+    return "Unable to determine";
+  }
+}
+
+// Display results
+function showResults(data, vpnStatus) {
   $("ip").textContent = data.ip || "Unavailable";
 
   const fields = [
@@ -47,7 +73,8 @@ function showResults(data) {
     ["Timezone", data.timezone],
     ["ISP", data.org],
     ["Network", data.asn],
-    ["IP version", data.version]
+    ["IP version", data.version],
+    ["VPN / Proxy status", vpnStatus]
   ];
 
   $("details").replaceChildren();
@@ -72,37 +99,41 @@ function showResults(data) {
   $("result").classList.remove("hidden");
 }
 
-// API lookup
+// Perform lookup only after user action
 async function lookup(url) {
-  status.textContent = "Looking up IP address...";
+  status.textContent = "Looking up public IP...";
+
   locateBtn.disabled = true;
   searchBtn.disabled = true;
 
   try {
     const response = await fetch(url);
 
-    if (!response.ok) {
-      throw new Error("Lookup failed");
-    }
+    if (!response.ok) throw new Error("IP lookup failed");
 
     const data = await response.json();
 
-    if (data.error || !data.ip) {
-      throw new Error("Invalid response");
+    if (!data.ip || data.error) {
+      throw new Error("Invalid IP response");
     }
 
-    showResults(data);
+    status.textContent = "Checking VPN / proxy status...";
+
+    const vpnStatus = await checkVPN(data.ip);
+
+    showResults(data, vpnStatus);
+
     status.textContent = "Lookup complete.";
   } catch (error) {
     status.textContent =
-      "Lookup failed. Check the IP address or try again.";
+      "Lookup failed. Please try again.";
   } finally {
     locateBtn.disabled = false;
     searchBtn.disabled = false;
   }
 }
 
-// Only looks up the visitor's IP after their click
+// Visitor's public IP
 locateBtn.addEventListener("click", () => {
   lookup("https://ipapi.co/json/");
 });
@@ -116,14 +147,14 @@ searchBtn.addEventListener("click", () => {
     return;
   }
 
-  lookup(`https://ipapi.co/${encodeURIComponent(ip)}/json/`);
+  lookup(
+    `https://ipapi.co/${encodeURIComponent(ip)}/json/`
+  );
 });
 
 // Enter key support
 $("manualIp").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    searchBtn.click();
-  }
+  if (event.key === "Enter") searchBtn.click();
 });
 
 // Copy IP
@@ -132,6 +163,6 @@ copyBtn.addEventListener("click", async () => {
     await navigator.clipboard.writeText($("ip").textContent);
     status.textContent = "IP address copied.";
   } catch {
-    status.textContent = "Clipboard unavailable in this browser.";
+    status.textContent = "Clipboard unavailable.";
   }
 });
