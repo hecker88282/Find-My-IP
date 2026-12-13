@@ -1,0 +1,95 @@
+
+{
+  "project": {
+    "name": "find my ip.",
+    "slug": "find-my-ip",
+    "version": "1.0.0",
+    "description": "A modern public IP lookup website.",
+    "author": "CART3R.JAILBREAK",
+    "license": "MIT"
+  },
+  "application": {
+    "type": "static-website",
+    "entry": "index.html",
+    "stylesheet": "style.css",
+    "javascript": "app.js",
+    "responsive": true,
+    "mobile_support": true
+  },
+  "design": {
+    "theme": "dark",
+    "background": {
+      "type": "animated-gradient",
+      "colors": [
+        "#08090d",
+        "#242832",
+        "#101116",
+        "#30343c"
+      ]
+    },
+    "branding": {
+      "text": "find my ip.",
+      "color": "#c7cbd2",
+      "font_weight": 900,
+      "glow": true
+    },
+    "interface": {
+      "style": "glassmorphism",
+      "rounded_panels": true,
+      "browser_header": true,
+      "hamburger_menu": true
+    }
+  },
+  "features": {
+    "public_ip_lookup": true,
+    "manual_ip_lookup": true,
+    "copy_ip": true,
+    "approximate_geolocation": true,
+    "snowfall": true,
+    "christmas_lights": true,
+    "animated_background": true,
+    "settings_menu": true,
+    "reduced_motion": true
+  },
+  "privacy": {
+    "automatic_lookup": false,
+    "require_user_click": true,
+    "consent_button": "Locate my IP Address",
+    "show_privacy_notice": true,
+    "explain_ip_location_accuracy": true,
+    "exact_location_tracking": false
+  },
+  "api": {
+    "provider": "ipapi",
+    "base_url": "https://ipapi.co/",
+    "endpoints": {
+      "automatic": "json/",
+      "manual": "{ip}/json/"
+    },
+    "timeout_ms": 10000
+  },
+  "settings": {
+    "snowfall": true,
+    "christmas_lights": true,
+    "reduced_motion": false
+  },
+  "display": {
+    "ip_address": true,
+    "country": true,
+    "region": true,
+    "city": true,
+    "postal_code": true,
+    "timezone": true,
+    "isp": true,
+    "network": true,
+    "ip_version": true
+  },
+  "dependencies": {
+    "production": [],
+    "development": []
+  },
+  "scripts": {
+    "start": "Open index.html in a browser",
+    "build": "No build step required"
+  }
+}
