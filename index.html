@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>FIND MY IP.</title>
+  <meta name="description" content="A modern public IP lookup experience. by @Vexcote on Discord.">
+  <meta name="theme-color" content="#242424">
+
+  <!-- Browser icon -->
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+
+  <!-- Discord and social embeds -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FIND MY IP.">
+  <meta property="og:description" content="A modern IP lookup experience. by @Vexcote on Discord.">
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/preview.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FIND MY IP.">
+  <meta name="twitter:description" content="by @Vexcote on Discord">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/preview.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="snow"></div>
+
+  <div class="lights" id="lights">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="browser">
+    <div class="browser-dots">
+      <i></i><i></i><i></i>
+    </div>
+    <div class="browser-tab">
+      <img src="favicon.jpg" alt="">
+      FIND MY IP.
+    </div>
+    <button id="menuBtn" class="menu-button" aria-label="Open settings">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <aside id="settings" class="settings hidden">
+    <h3>Settings</h3>
+    <label><input type="checkbox" id="snowToggle" checked> Snowfall</label>
+    <label><input type="checkbox" id="lightsToggle" checked> Christmas lights</label>
+    <label><input type="checkbox" id="motionToggle"> Reduce motion</label>
+  </aside>
+
+  <main class="main">
+    <h1>FIND MY IP.</h1>
+    <p class="credit">by @Vexcote on discord</p>
+
+    <section class="panel">
+      <div id="welcome">
+        <p class="privacy">
+          Your public IP will only be looked up when you choose.
+        </p>
+        <button id="locateBtn" class="primary">
+          Locate my IP Address
+        </button>
+      </div>
+
+      <div id="result" class="hidden">
+        <p class="eyebrow">YOUR PUBLIC IP ADDRESS</p>
+        <h2 id="ip">—</h2>
+        <button id="copyBtn" class="secondary">Copy IP</button>
+        <div id="details" class="details"></div>
+      </div>
+
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="manual">
+      <p>Or search for a public IP address</p>
+      <div class="search">
+        <input id="manualIp" placeholder="Enter an IP address">
+        <button id="searchBtn">Search</button>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      Location estimates are based on IP information and may not reflect
+      an exact physical location.
+    </p>
+  </main>
+
+  <footer>FIND MY IP. · VEXCOTE</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
